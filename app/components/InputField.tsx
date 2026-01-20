@@ -16,7 +16,7 @@ export default function InputField() {
 
   /* 🔹 Load tasks */
   useEffect(() => {
-    fetch("http://localhost:3001/tasks")
+    fetch("https://todo-app-py9d.onrender.com/tasks")
       .then((res) => res.json())
       .then((data) => setTaskList(Array.isArray(data) ? data : []))
       .catch(() => setError("Server not reachable"));
@@ -31,7 +31,7 @@ export default function InputField() {
       return;
     }
 
-    fetch("http://localhost:3001/tasks", {
+    fetch("https://todo-app-py9d.onrender.com/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: taskInput }),
@@ -47,7 +47,7 @@ export default function InputField() {
 
   /* 🔹 Toggle completed */
   function toggleHandler(id: string) {
-    fetch(`http://localhost:3001/tasks/${id}`, {
+    fetch(`https://todo-app-py9d.onrender.com/tasks/${id}`, {
       method: "PUT",
     })
       .then((res) => res.json())
@@ -56,7 +56,7 @@ export default function InputField() {
 
   /* 🔹 Delete task */
   function deleteHandler(id: string) {
-    fetch(`http://localhost:3001/tasks/${id}`, {
+    fetch(`https://todo-app-py9d.onrender.com/tasks/${id}`, {
       method: "DELETE",
     })
       .then((res) => res.json())
